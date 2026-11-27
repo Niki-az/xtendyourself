@@ -1,26 +1,60 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-teal-dark: #006b69;
+  --color-teal: #009385;
+  --color-coral: #e24646;
+  --color-pink: #d3006d;
+  --color-orange: #ff8000;
+  --color-ink: #333333;
+  --color-paper: #f7f6f2;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-teal-dark: var(--color-teal-dark);
+  --color-teal: var(--color-teal);
+  --color-coral: var(--color-coral);
+  --color-pink: var(--color-pink);
+  --color-orange: var(--color-orange);
+  --color-ink: var(--color-ink);
+  --color-paper: var(--color-paper);
+  --font-body: var(--font-numans);
+  --font-heading: var(--font-palanquin);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-ink);
+  font-family: var(--font-numans), Helvetica, Arial, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-palanquin), Helvetica, Arial, sans-serif;
+}
+
+@keyframes slide-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-content {
+  animation: slide-content-in 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-content {
+    animation: none;
+  }
 }

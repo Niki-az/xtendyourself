@@ -1,69 +1,97 @@
-import Image from "next/image";
+import HeroSlider from "@/components/HeroSlider";
+import Testimonials from "@/components/Testimonials";
+import PatternDivider from "@/components/PatternDivider";
+import ThreePanelBand from "@/components/ThreePanelBand";
+import VideoSection from "@/components/VideoSection";
+import { CITY } from "@/lib/nav";
+
+const slides = [
+  {
+    heading: "Affordable Hair Extensions",
+    sub: "We specialize in a wide range of methods to fit any budget",
+    buttonLabel: "Hair Extensions",
+    buttonHref: "/salon-services/hair-extension-prices",
+    image: "/images/AVCalla-Mariah-2-1.jpg",
+    alt: "Model with hair extensions at a horse ranch",
+  },
+  {
+    heading: `Hair Color Services ${CITY}, AZ`,
+    sub: "Highlights, lowlights, color correction and even Unicorn hair",
+    buttonLabel: "Hair Color",
+    buttonHref: "/salon-services/hair-color-services",
+    image: "/images/AVCalla-Lisa-4.jpg",
+    alt: "Model with vivid blue hair color",
+  },
+];
+
+const certifications = [
+  "Great Lengths Certified",
+  "Shrink Link Certified",
+  "Dream Catchers Certified",
+  "Skinny Weft Certified",
+  "Micro-Bead Extensions",
+  "Chemo Girls Extensions Certified",
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      <HeroSlider slides={slides} />
+
+      <Testimonials />
+
+      <PatternDivider topColor="#ffffff" bottomColor="#ffffff" height={110} />
+
+      <section className="bg-white py-20">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <h1 className="text-2xl font-bold text-ink/80 sm:text-3xl">
+            Xtend Yourself Hair Salon in {CITY}, AZ
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mx-auto mt-3 max-w-2xl text-lg text-ink/70">
+            Offering haircuts, hair coloring and hair extensions to fit every budget.
           </p>
+          <div className="mx-auto mt-6 h-px w-16 bg-ink/20" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="mx-auto mt-14 max-w-4xl px-6 text-center">
+          <h2 className="text-xl font-bold text-ink/80">XYS Luxury Hair Extension Creator</h2>
+          <p className="mx-auto mt-4 max-w-3xl text-ink/70">
+            Niki Z. has been a hair artisan since 1988, beginning her career on the west coast and
+            relocating to NYC in the mid &rsquo;90&rsquo;s. Since then she has worked in Europe and the
+            Middle East training and educating salon professionals. She is actively involved in the beauty
+            and fashion community in a wide variety of capacities. As a master hair colorist, hair
+            extension specialist, hair stylist and makeup artist, she has been recruited to instruct for
+            some of the world&rsquo;s leading hair color and extension companies as an onstage presenter at
+            hair shows and in salons.
+          </p>
+
+          <h3 className="mt-8 font-bold text-ink/80">Additional Certifications:</h3>
+          <div className="mx-auto mt-5 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-3">
+            {certifications.map((c) => (
+              <div
+                key={c}
+                className="flex flex-col items-center gap-2 rounded-lg border border-ink/10 bg-white px-4 py-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              >
+                <svg viewBox="0 0 24 24" fill="none" className="h-8 w-8 text-teal-dark">
+                  <path
+                    d="M12 2.5 14.3 7l5 .73-3.6 3.5.85 5-4.55-2.4L7.45 16.2l.85-5-3.6-3.5 5-.73L12 2.5Z"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="12" cy="9.5" r="2" stroke="currentColor" strokeWidth="1.5" />
+                  <path d="M9 15.5 8 21l4-2 4 2-1-5.5" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                </svg>
+                <span className="text-center text-sm font-semibold text-ink/70">{c}</span>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <ThreePanelBand />
+
+      <VideoSection />
+    </>
   );
 }
