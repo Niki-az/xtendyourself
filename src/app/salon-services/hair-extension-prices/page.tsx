@@ -118,13 +118,13 @@ export default function HairExtensionPricesPage() {
               ))}
             </ul>
 
-            <p className="mt-4 text-sm text-ink/60">{p.notes}</p>
+            <p className="mt-4 text-sm text-ink/75">{p.notes}</p>
           </div>
         </section>
       ))}
 
       <section className="bg-white">
-        <div className="mx-auto max-w-4xl space-y-3 px-6 pb-16 text-xs text-ink/50">
+        <div className="mx-auto max-w-4xl space-y-3 px-6 pb-16 text-xs text-ink/75">
           <p>*Price for hair can vary depending upon quality, color, length and texture.</p>
           <p>
             **Disclaimer: Hair Extensions, Clip-in Hair and Track Hair Policy &ndash; All sales are final.

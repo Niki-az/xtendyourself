@@ -11,6 +11,7 @@ export type Slide = {
   buttonHref: string;
   image: string;
   alt: string;
+  contentAlign?: "left" | "right";
 };
 
 const AUTOPLAY_MS = 4000;
@@ -58,6 +59,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
             pointerEvents: i === index ? "auto" : "none",
           }}
           aria-hidden={i !== index}
+          inert={i !== index}
         >
           <div className="relative">
             <Image
@@ -66,11 +68,15 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
               width={1920}
               height={820}
               priority={i === 0}
-              className="h-[520px] w-full object-cover sm:h-[620px]"
+              className="h-[520px] w-full object-cover object-top sm:h-[620px]"
             />
             <div className="absolute inset-0 bg-black/25" />
             <div className="absolute inset-0 flex items-center">
-              <div className="mx-auto w-full max-w-6xl px-6">
+              <div
+                className={`mx-auto flex w-full max-w-6xl px-6 ${
+                  slide.contentAlign === "right" ? "justify-end" : "justify-start"
+                }`}
+              >
                 <div
                   key={i === index ? `active-${i}` : `inactive-${i}`}
                   className={`max-w-xl ${i === index ? "animate-slide-content" : ""}`}
@@ -96,7 +102,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
           <button
             onClick={() => go(index - 1)}
             aria-label="Previous slide"
-            className="absolute top-1/2 left-4 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white transition hover:bg-black/50"
+            className="absolute top-1/2 left-4 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white transition hover:bg-black/50"
           >
             <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6">
               <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -105,7 +111,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
           <button
             onClick={() => go(index + 1)}
             aria-label="Next slide"
-            className="absolute top-1/2 right-4 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white transition hover:bg-black/50"
+            className="absolute top-1/2 right-4 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white transition hover:bg-black/50"
           >
             <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6">
               <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

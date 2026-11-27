@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <section className="mx-auto max-w-2xl px-6 py-24 text-center text-ink/80">
       <h1 className="text-3xl font-bold sm:text-4xl">Page Not Found</h1>
-      <p className="mt-4 text-lg text-ink/60">
+      <p className="mt-4 text-lg text-ink/75">
         Sorry, we couldn&rsquo;t find the page you were looking for.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm font-semibold">

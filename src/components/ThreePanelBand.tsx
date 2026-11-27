@@ -53,7 +53,7 @@ export default function ThreePanelBand() {
           >
             <Image
               src={panel.image}
-              alt=""
+              alt={panel.title}
               fill
               loading="lazy"
               className="object-cover"

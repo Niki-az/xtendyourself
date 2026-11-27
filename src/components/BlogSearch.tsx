@@ -41,7 +41,7 @@ export default function BlogSearch({ posts }: { posts: BlogPost[] }) {
       {query.trim() && (
         <ul className="mt-3 space-y-2 border-t border-ink/10 pt-3 text-teal-dark">
           {results.length === 0 ? (
-            <li className="text-ink/50">No posts found.</li>
+            <li className="text-ink/75">No posts found.</li>
           ) : (
             results.map((p) => (
               <li key={p.slug}>

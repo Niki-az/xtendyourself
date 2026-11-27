@@ -13,6 +13,15 @@ export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
+// Without this, a never-before-seen single-segment URL (a typo or an old
+// bookmark) would get served the generic App Shell with a 200 status and
+// the homepage's metadata on its first visit — a Partial Prerendering
+// fallback behavior — before Next.js finishes resolving it to a real 404
+// in the background. 'navigation' makes the first request for an unlisted
+// slug wait for the real result (including notFound()) instead of racing
+// ahead with a premature 200.
+export const ensureStatic = "navigation";
+
 export async function generateMetadata({
   params,
 }: {
@@ -56,7 +65,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <div className="grid gap-12 md:grid-cols-[1fr_280px]">
         <article>
           <h1 className="text-2xl font-bold text-ink/80 sm:text-3xl">{post.title}</h1>
-          <p className="mt-2 text-sm text-ink/60">
+          <p className="mt-2 text-sm text-ink/75">
             by {post.author} | {post.date} | Uncategorized
           </p>
 

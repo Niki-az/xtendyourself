@@ -1,4 +1,4 @@
-import HeroSlider from "@/components/HeroSlider";
+import HeroSlider, { type Slide } from "@/components/HeroSlider";
 import Testimonials from "@/components/Testimonials";
 import PatternDivider from "@/components/PatternDivider";
 import ThreePanelBand from "@/components/ThreePanelBand";
@@ -14,7 +14,7 @@ export const metadata = buildMetadata({
   image: "/images/AVCalla-Mariah-2-1.jpg",
 });
 
-const slides = [
+const slides: Slide[] = [
   {
     heading: "Affordable Hair Extensions",
     sub: "We specialize in a wide range of methods to fit any budget",
@@ -22,6 +22,7 @@ const slides = [
     buttonHref: "/salon-services/hair-extension-prices",
     image: "/images/AVCalla-Mariah-2-1.jpg",
     alt: "Model with hair extensions at a horse ranch",
+    contentAlign: "right",
   },
   {
     heading: `Hair Color Services ${CITY}, AZ`,

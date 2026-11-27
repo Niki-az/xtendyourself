@@ -27,7 +27,7 @@ export default function SalonServicesPage() {
       <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Salon Services", path: "/salon-services" }]} />
       <section className="mx-auto max-w-3xl px-6 py-16 text-center text-ink/80">
         <h1 className="text-3xl font-bold sm:text-4xl">At Your Service</h1>
-        <p className="mt-2 text-lg text-ink/60">The Phoenix valley&rsquo;s best hair salon</p>
+        <p className="mt-2 text-lg text-ink/75">The Phoenix valley&rsquo;s best hair salon</p>
       </section>
 
       <SplitBanner image="/images/AVCalla-Ashley-5-1-400x516.jpg" alt="Hair extensions" bgColor="#d3006d" priority>
@@ -66,7 +66,7 @@ export default function SalonServicesPage() {
 
       <section className="mx-auto max-w-3xl px-6 py-16 text-center text-ink/80">
         <h2 className="text-2xl font-bold sm:text-3xl">Welcome to a Safe Space</h2>
-        <p className="mt-2 text-lg text-ink/60">Enjoy complete privacy during your visit</p>
+        <p className="mt-2 text-lg text-ink/75">Enjoy complete privacy during your visit</p>
       </section>
 
       <SplitBanner image="/images/xtendyourself-collage.jpg" alt="Xtend it after chemo" bgColor="#264ac1" imagePosition="center">

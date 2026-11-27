@@ -161,7 +161,7 @@ export default function StrandByStrandPage() {
       <section className="bg-zinc-100 py-14">
         <div className="mx-auto max-w-5xl px-6">
           <h2 className="mb-2 text-xl font-semibold text-teal-dark">Frequently Asked Questions</h2>
-          <p className="mb-5 text-sm text-ink/60">
+          <p className="mb-5 text-sm text-ink/75">
             Some common questions we are asked about Strand by Strand Hair Extensions
           </p>
           <FAQAccordion items={faqItems} />

@@ -30,7 +30,7 @@ export default function VideoSection() {
             >
               <Image
                 src={`https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`}
-                alt=""
+                alt={`Video thumbnail: ${VIDEO_TITLE}`}
                 fill
                 loading="lazy"
                 className="object-cover"
