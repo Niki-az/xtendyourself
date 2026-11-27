@@ -1,11 +1,17 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import PatternDivider from "@/components/PatternDivider";
 import Testimonials from "@/components/Testimonials";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { buildMetadata } from "@/lib/seo";
+import { CITY } from "@/lib/nav";
 
-export const metadata: Metadata = {
-  title: "xTend Yourself Hair Salon Cave Creek AZ | Full Service Hair Salon Phoenix AZ",
-};
+export const metadata = buildMetadata({
+  title: `About Niki Z. | ${CITY}, AZ Hair Salon | xTend Yourself`,
+  description:
+    "Meet Niki Z., master hair colorist and extension specialist since 1988, and the certifications behind xTend Yourself Hair Salon.",
+  path: "/about",
+  image: "/images/NikiOnHorseback.jpg",
+});
 
 const certifications = [
   "Great Lengths Certified",
@@ -19,6 +25,7 @@ const certifications = [
 export default function AboutPage() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "About", path: "/about" }]} />
       <section className="mx-auto max-w-3xl px-6 py-16 text-ink/80">
         <h1 className="text-3xl font-bold sm:text-4xl">About Xtend Yourself Hair Salon</h1>
         <p className="mt-6">My promise to you, my valued client:</p>

@@ -4,6 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { getBlogPosts, getBlogPostBySlug } from "@/lib/blog";
 import BlogSearch from "@/components/BlogSearch";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { buildMetadata } from "@/lib/seo";
+import { blogPostingSchema } from "@/lib/structured-data";
 
 export async function generateStaticParams() {
   const posts = await getBlogPosts();
@@ -17,7 +20,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
-  return { title: post ? `${post.title} - xTend Yourself` : "xTend Yourself" };
+  if (!post) return { title: "xTend Yourself" };
+  return buildMetadata({
+    title: `${post.title} | xTend Yourself Beauty Blog`,
+    description: post.excerpt,
+    path: `/${post.slug}`,
+    image: post.image,
+  });
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -25,8 +34,25 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const [post, posts] = await Promise.all([getBlogPostBySlug(slug), getBlogPosts()]);
   if (!post) notFound();
 
+  const schema = blogPostingSchema({
+    title: post.title,
+    description: post.excerpt,
+    path: `/${post.slug}`,
+    datePublished: new Date(post.date).toISOString(),
+    author: post.author,
+    image: post.image,
+  });
+
   return (
     <section className="mx-auto max-w-5xl px-6 py-16">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Beauty Blog", path: "/about/beauty-blog" },
+          { name: post.title, path: `/${post.slug}` },
+        ]}
+      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="grid gap-12 md:grid-cols-[1fr_280px]">
         <article>
           <h1 className="text-2xl font-bold text-ink/80 sm:text-3xl">{post.title}</h1>

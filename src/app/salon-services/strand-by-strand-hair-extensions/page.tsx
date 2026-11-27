@@ -1,26 +1,75 @@
-import type { Metadata } from "next";
 import SplitBanner from "@/components/SplitBanner";
 import FAQAccordion from "@/components/FAQAccordion";
 import PhotoGallery from "@/components/PhotoGallery";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { buildMetadata } from "@/lib/seo";
+import { serviceSchema, faqSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "Strand by Strand Hair Extensions | Fusion Extensions | Micro Link",
-};
+export const metadata = buildMetadata({
+  title: "Strand by Strand Hair Extensions | Fusion & Micro Link | xTend Yourself",
+  description:
+    "Fusion, micro link, shrink link, and strand by strand hair addition for thinning hair — natural, undetectable results. Call or text for a consultation.",
+  path: "/salon-services/strand-by-strand-hair-extensions",
+  image: "/images/Ashley-4-Cropped.jpg",
+});
+
+const schema = serviceSchema({
+  name: "Strand by Strand Hair Extensions",
+  description:
+    "Strand by strand hair addition, fusion extensions, and micro/shrink link extensions for thinning hair and natural-looking fullness.",
+  path: "/salon-services/strand-by-strand-hair-extensions",
+});
+
+const faqItems = [
+  {
+    question: "What are Strand by Strand Hair Extensions?",
+    answer:
+      "Strand by strand extensions are any extension technique whereby the extensions are applied in small bundles to small bundles of your own growing hair. These can be keratin fusion extensions, micro bead extensions, nano bead extensions, to name a few. These are also Chemo Girl Extensions.",
+  },
+  {
+    question: "Who can Wear Them?",
+    answer: "Call or text us and we're happy to walk you through whether this option is right for your hair type.",
+  },
+  {
+    question: "How Long do They Last?",
+    answer: "Longevity depends on the method chosen — ask us at your consultation for specifics.",
+  },
+  {
+    question: "How are They Installed?",
+    answer: "Installation method varies by hair type and goal. We'll explain the full process during your consultation.",
+  },
+  {
+    question: "What Does it Cost?",
+    answer: "Pricing depends on the method and amount of hair needed — contact us for a personalized quote.",
+  },
+];
+
+const faq = faqSchema(faqItems);
 
 const galleryImages = [
-  { src: "/images/AVCalla-Ashley-7-400x516.jpg", alt: "Strand by strand hair extensions result" },
-  { src: "/images/AVCalla-Mariah-5-400x516.jpg", alt: "Strand by strand hair extensions result" },
-  { src: "/images/AVCalla-Mariah-4-400x516.jpg", alt: "Strand by strand hair extensions result" },
+  { src: "/images/AVCalla-Ashley-7-400x516.jpg", alt: "Strand by strand hair extension result, natural blend" },
+  { src: "/images/AVCalla-Mariah-5-400x516.jpg", alt: "Strand by strand hair extension result, fuller crown" },
+  { src: "/images/AVCalla-Mariah-4-400x516.jpg", alt: "Strand by strand hair extension result, close-up blend" },
 ];
 
 export default function StrandByStrandPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Salon Services", path: "/salon-services" },
+          { name: "Strand by Strand Hair Extensions", path: "/salon-services/strand-by-strand-hair-extensions" },
+        ]}
+      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
       <SplitBanner
         image="/images/Ashley-4-Cropped.jpg"
         alt="Strand by strand hair extensions"
         bgColor="#d3006d"
         imagePosition="top"
+        priority
       >
         <h1 className="text-3xl font-bold sm:text-4xl">Strand by Strand Hair Extensions</h1>
         <p className="mt-4 text-white/95">
@@ -115,31 +164,7 @@ export default function StrandByStrandPage() {
           <p className="mb-5 text-sm text-ink/60">
             Some common questions we are asked about Strand by Strand Hair Extensions
           </p>
-          <FAQAccordion
-            items={[
-              {
-                question: "What are Strand by Strand Hair Extensions?",
-                answer:
-                  "Strand by strand extensions are any extension technique whereby the extensions are applied in small bundles to small bundles of your own growing hair. These can be keratin fusion extensions, micro bead extensions, nano bead extensions, to name a few. These are also Chemo Girl Extensions.",
-              },
-              {
-                question: "Who can Wear Them?",
-                answer: "Call or text us and we're happy to walk you through whether this option is right for your hair type.",
-              },
-              {
-                question: "How Long do They Last?",
-                answer: "Longevity depends on the method chosen — ask us at your consultation for specifics.",
-              },
-              {
-                question: "How are They Installed?",
-                answer: "Installation method varies by hair type and goal. We'll explain the full process during your consultation.",
-              },
-              {
-                question: "What Does it Cost?",
-                answer: "Pricing depends on the method and amount of hair needed — contact us for a personalized quote.",
-              },
-            ]}
-          />
+          <FAQAccordion items={faqItems} />
         </div>
       </section>
 

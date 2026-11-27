@@ -1,15 +1,30 @@
-import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import PriceTable from "@/components/PriceTable";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { buildMetadata } from "@/lib/seo";
+import { siteInfo } from "@/lib/nav";
 
-export const metadata: Metadata = {
-  title: "A la carte Salon Services | xTend Yourself Hair Salon | Salon Phoenix AZ",
-};
+export const metadata = buildMetadata({
+  title: "A La Carte Salon Services & Pricing | xTend Yourself",
+  description:
+    "Haircuts, color, highlights, and toner priced individually — see starting prices for every a la carte service at xTend Yourself Hair Salon.",
+  path: "/a-la-carte-salon-services",
+});
 
 export default function ALaCartePage() {
   return (
     <>
-      <PageHeader title="A la Carte Salon Services" subtitle="Call 480-207-9996 to book your appointment today!" />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Salon Services", path: "/salon-services" },
+          { name: "A La Carte Salon Services", path: "/a-la-carte-salon-services" },
+        ]}
+      />
+      <PageHeader
+        title="A la Carte Salon Services"
+        subtitle={`Call ${siteInfo.phone} to book your appointment today!`}
+      />
 
       <section className="mx-auto max-w-4xl space-y-10 px-6 py-16">
         <PriceTable

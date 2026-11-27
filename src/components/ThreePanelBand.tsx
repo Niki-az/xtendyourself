@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 type Panel = {
   title: string;
@@ -48,14 +49,17 @@ export default function ThreePanelBand() {
         >
           <div
             className="absolute inset-0 scale-100 transition-transform duration-500 ease-out group-hover:scale-110"
-            style={{
-              backgroundImage: `url(${panel.image})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundColor: panel.color,
-              backgroundBlendMode: panel.blend,
-            }}
-          />
+            style={{ backgroundColor: panel.color }}
+          >
+            <Image
+              src={panel.image}
+              alt=""
+              fill
+              loading="lazy"
+              className="object-cover"
+              style={{ mixBlendMode: panel.blend }}
+            />
+          </div>
           <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/15" />
 
           <div className="relative z-10">

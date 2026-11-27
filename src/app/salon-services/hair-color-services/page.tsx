@@ -1,18 +1,31 @@
-import type { Metadata } from "next";
 import PriceTable from "@/components/PriceTable";
 import SplitBanner from "@/components/SplitBanner";
 import PhotoGallery from "@/components/PhotoGallery";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { buildMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/structured-data";
 
 const galleryImages = [
-  { src: "/images/AVCalla-Brittany-WM-2-400x516.jpg", alt: "Hair color result" },
-  { src: "/images/AVCalla-Crystal-1-400x516.jpg", alt: "Hair color result" },
-  { src: "/images/AVCalla-Brittany-1-400x516.jpg", alt: "Hair color result" },
-  { src: "/images/AVCalla-Lisa-7-400x516.jpg", alt: "Hair color result" },
+  { src: "/images/AVCalla-Brittany-WM-2-400x516.jpg", alt: "Hair color result, warm blonde balayage" },
+  { src: "/images/AVCalla-Crystal-1-400x516.jpg", alt: "Hair color result, dimensional brunette color" },
+  { src: "/images/AVCalla-Brittany-1-400x516.jpg", alt: "Hair color result, soft highlight and lowlight blend" },
+  { src: "/images/AVCalla-Lisa-7-400x516.jpg", alt: "Hair color result, vibrant color correction" },
 ];
 
-export const metadata: Metadata = {
-  title: "Hair Color Services Cave Creek AZ | Hair Cuts | Highlights | Lowlights",
-};
+export const metadata = buildMetadata({
+  title: "Hair Color Services | Highlights & Lowlights | xTend Yourself",
+  description:
+    "Highlights, lowlights, color correction, double process, and unicorn hair color at xTend Yourself Hair Salon. Book a consultation today.",
+  path: "/salon-services/hair-color-services",
+  image: "/images/AVCalla-Brittany-WM-2-400x516.jpg",
+});
+
+const schema = serviceSchema({
+  name: "Hair Color Services",
+  description:
+    "Highlights, lowlights, color correction, double process, dimensional color, and unicorn/fantasy hair color.",
+  path: "/salon-services/hair-color-services",
+});
 
 const topics = ["Highlights", "Lowlights", "Unicorn Hair Color", "Color Correction", "Double Process Hair Color"];
 
@@ -26,7 +39,15 @@ const packages = [
 export default function HairColorServicesPage() {
   return (
     <>
-      <SplitBanner image="/images/AVCalla-Jenn-4.jpg" alt="Hair color and cut service at xTend Yourself" bgColor="#ff5400">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Salon Services", path: "/salon-services" },
+          { name: "Hair Color Services", path: "/salon-services/hair-color-services" },
+        ]}
+      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <SplitBanner image="/images/AVCalla-Jenn-4.jpg" alt="Hair color and cut service at xTend Yourself" bgColor="#ff5400" priority>
         <h1 className="text-3xl font-bold sm:text-4xl">Hair Color &amp; Hair Cut Packages</h1>
         <ol className="mt-5 space-y-1 text-white/95">
           {packages.map((p, i) => (

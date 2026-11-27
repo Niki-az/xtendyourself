@@ -1,10 +1,15 @@
-import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import { Star } from "lucide-react";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { buildMetadata } from "@/lib/seo";
+import { CITY } from "@/lib/nav";
 
-export const metadata: Metadata = {
-  title: "Testimonials - xTend Yourself Hair Salon Cave Creek AZ",
-};
+export const metadata = buildMetadata({
+  title: `Client Reviews & Testimonials | ${CITY}, AZ | xTend Yourself`,
+  description:
+    "Real client testimonials about hair extensions, color, and curly hair cuts from xTend Yourself Hair Salon, shared in clients' own words.",
+  path: "/about/testimonials",
+});
 
 const reviews: { headline: string; body: string; name?: string }[] = [
   {
@@ -118,6 +123,7 @@ while (i < reviews.length) {
 export default function TestimonialsPage() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Testimonials", path: "/about/testimonials" }]} />
       <PageHeader title="Xtend Yourself Reviews & Testimonials" />
 
       <div>

@@ -1,13 +1,19 @@
-import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import PhotoGallery from "@/components/PhotoGallery";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { buildMetadata } from "@/lib/seo";
+import { CITY } from "@/lib/nav";
 
-export const metadata: Metadata = {
-  title: "Beauty Gallery Cave Creek AZ Hair Salon | Affordable Hair Extensions Phoenix",
-};
+export const metadata = buildMetadata({
+  title: `Beauty Gallery | Hair Extension & Color Photos | ${CITY}, AZ`,
+  description:
+    "Browse real client hair extension, color, and style results from xTend Yourself Hair Salon — see the finished look before you book.",
+  path: "/beauty-gallery",
+  image: "/images/AVCalla-Lisa-4.jpg",
+});
 
 function imgs(names: string[], alt: string) {
-  return names.map((n) => ({ src: `/images/AVCalla-${n}-400x516.jpg`, alt }));
+  return names.map((n) => ({ src: `/images/AVCalla-${n}-400x516.jpg`, alt: `${alt} — ${n.split("-")[0]}` }));
 }
 
 const sections = [
@@ -62,6 +68,7 @@ const sections = [
 export default function BeautyGalleryPage() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Beauty Gallery", path: "/beauty-gallery" }]} />
       <PageHeader title="Beauty Gallery" />
 
       <div className="mx-auto max-w-6xl space-y-14 px-6 py-16">

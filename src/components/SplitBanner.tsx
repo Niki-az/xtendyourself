@@ -11,6 +11,7 @@ export default function SplitBanner({
   minHeight = 520,
   reverse = false,
   className = "",
+  priority = false,
   children,
 }: {
   image: string;
@@ -20,6 +21,7 @@ export default function SplitBanner({
   minHeight?: number;
   reverse?: boolean;
   className?: string;
+  priority?: boolean;
   children: ReactNode;
 }) {
   const clipId = `split-banner-curve-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
@@ -43,7 +45,8 @@ export default function SplitBanner({
             src={image}
             alt={alt}
             fill
-            priority
+            priority={priority}
+            loading={priority ? undefined : "lazy"}
             className="object-cover"
             style={{ objectPosition: imagePosition }}
           />

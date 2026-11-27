@@ -3,68 +3,77 @@ import { Numans, Palanquin } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { CITY, siteInfo } from "@/lib/nav";
+import Analytics from "@/components/Analytics";
+import { SITE } from "@/lib/site";
+import { hairSalonSchema, websiteSchema } from "@/lib/structured-data";
 
 const numans = Numans({
   variable: "--font-numans",
   subsets: ["latin"],
   weight: "400",
+  display: "swap",
 });
 
 const palanquin = Palanquin({
   variable: "--font-palanquin",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://xtendyourself.netlify.app";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "xTend Yourself Hair Salon Phoenix AZ | Hair Extensions for Every Budget",
-  description:
-    "xTend Yourself Hair Salon. Hair extension services. Hair color services. Hair cut services. Private salon. LGBTQ friendly salon.",
+  metadataBase: new URL(SITE.url),
+  title: `Hair Extensions & Color Salon in ${SITE.city}, ${SITE.region} | ${SITE.shortName}`,
+  description: SITE.defaultDescription,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "xTend Yourself Hair Salon Phoenix AZ | Hair Extensions for Every Budget",
-    description:
-      "xTend Yourself Hair Salon. Hair extension services. Hair color services. Hair cut services. Private salon. LGBTQ friendly salon.",
+    title: `${SITE.name} | Hair Extensions for Every Budget`,
+    description: SITE.defaultDescription,
     url: "/",
-    siteName: "xTend Yourself Hair Salon",
-    images: ["/images/AVCalla-Lisa-4.jpg"],
+    siteName: SITE.name,
+    images: [{ url: "/images/AVCalla-Lisa-4.jpg", width: 1200, height: 800, alt: `${SITE.name} hair color styling` }],
     locale: "en_US",
     type: "website",
   },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "HairSalon",
-  name: "xTend Yourself Hair Salon",
-  telephone: siteInfo.phone,
-  areaServed: `${CITY}, AZ`,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: CITY,
-    addressRegion: "AZ",
-    addressCountry: "US",
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE.name} | Hair Extensions for Every Budget`,
+    description: SITE.defaultDescription,
+    images: ["/images/AVCalla-Lisa-4.jpg"],
   },
-  sameAs: [siteInfo.facebook, siteInfo.instagram],
-  url: siteUrl,
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${numans.variable} ${palanquin.variable} h-full`}>
+    <html lang="en-US" className={`${numans.variable} ${palanquin.variable} h-full`}>
       <body className="flex min-h-full flex-col bg-white text-ink antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(hairSalonSchema()) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }}
+        />
+        <Analytics />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-teal-dark focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

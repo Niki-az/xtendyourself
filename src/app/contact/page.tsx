@@ -1,16 +1,23 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import PatternDivider from "@/components/PatternDivider";
 import ContactForm from "@/components/ContactForm";
 import Testimonials from "@/components/Testimonials";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { buildMetadata } from "@/lib/seo";
+import { CITY } from "@/lib/nav";
 
-export const metadata: Metadata = {
-  title: "Contact xTend Yourself Hair Salon | Hair Salon Appointments in Cave Creek AZ",
-};
+export const metadata = buildMetadata({
+  title: `Contact & Book an Appointment | ${CITY}, AZ | xTend Yourself`,
+  description:
+    "Book your hair appointment at xTend Yourself Hair Salon — by appointment only. Send a message or call/text to get started.",
+  path: "/contact",
+  image: "/images/NikiOnHorseback.jpg",
+});
 
 export default function ContactPage() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]} />
       <section className="mx-auto max-w-3xl px-6 py-16 text-ink/80">
         <h1 className="text-3xl font-bold sm:text-4xl">Contact Xtend Yourself Hair Salon</h1>
         <p className="mt-4">

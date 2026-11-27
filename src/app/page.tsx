@@ -4,6 +4,15 @@ import PatternDivider from "@/components/PatternDivider";
 import ThreePanelBand from "@/components/ThreePanelBand";
 import VideoSection from "@/components/VideoSection";
 import { CITY } from "@/lib/nav";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata = buildMetadata({
+  title: `Hair Extensions & Color Salon in ${CITY}, AZ | xTend Yourself`,
+  description:
+    "Hair extensions, hair color, and complimentary services for cancer patients at xTend Yourself Hair Salon in Cave Creek, AZ. By appointment only.",
+  path: "/",
+  image: "/images/AVCalla-Mariah-2-1.jpg",
+});
 
 const slides = [
   {

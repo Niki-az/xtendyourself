@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import PatternDivider from "@/components/PatternDivider";
 
 const VIDEO_ID = "mpka57Jtwag";
@@ -26,12 +27,14 @@ export default function VideoSection() {
               onClick={() => setLoaded(true)}
               className="group absolute inset-0 h-full w-full cursor-pointer"
               aria-label={`Play video: ${VIDEO_TITLE}`}
-              style={{
-                backgroundImage: `url(https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg)`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
             >
+              <Image
+                src={`https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`}
+                alt=""
+                fill
+                loading="lazy"
+                className="object-cover"
+              />
               <span className="absolute inset-0 bg-black/20 transition group-hover:bg-black/10" />
               <span className="absolute inset-0 flex items-center justify-center">
                 <span className="flex h-16 w-16 items-center justify-center rounded-full bg-coral/90 shadow-lg transition group-hover:scale-110">

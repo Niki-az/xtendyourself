@@ -1,10 +1,23 @@
-import type { Metadata } from "next";
 import SplitBanner from "@/components/SplitBanner";
 import PhotoGallery from "@/components/PhotoGallery";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { buildMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/structured-data";
+import { CITY } from "@/lib/nav";
 
-export const metadata: Metadata = {
-  title: "Hair Extension Prices Phoenix AZ | XYS Luxury Hair Extensions Scottsdale",
-};
+export const metadata = buildMetadata({
+  title: `XYS Luxury Hair Extension Prices | ${CITY}, AZ | xTend Yourself`,
+  description:
+    "Gold, Diamond, and Platinum XYS luxury hair extension packages — what's included, how long they last, and what each tier offers.",
+  path: "/salon-services/hair-extension-prices",
+  image: "/images/Ashley-4-Cropped.jpg",
+});
+
+const schema = serviceSchema({
+  name: "XYS Luxury Hair Extensions",
+  description: "Gold, Diamond, and Platinum luxury human hair extension packages with full installation and maintenance.",
+  path: "/salon-services/hair-extension-prices",
+});
 
 const packages = [
   {
@@ -48,16 +61,24 @@ const includes = [
 ];
 
 const galleryImages = [
-  { src: "/images/AVCalla-Liz-2-400x516.jpg", alt: "XYS luxury hair extensions result" },
-  { src: "/images/AVCalla-Lisa-9-400x516.jpg", alt: "XYS luxury hair extensions result" },
-  { src: "/images/AVCalla-Mariah-1-400x516.jpg", alt: "XYS luxury hair extensions result" },
-  { src: "/images/AVCalla-Ashley-3-400x516.jpg", alt: "XYS luxury hair extensions result" },
+  { src: "/images/AVCalla-Liz-2-400x516.jpg", alt: "XYS luxury hair extension result, side profile" },
+  { src: "/images/AVCalla-Lisa-9-400x516.jpg", alt: "XYS luxury hair extension result, long wavy style" },
+  { src: "/images/AVCalla-Mariah-1-400x516.jpg", alt: "XYS luxury hair extension result, blended color" },
+  { src: "/images/AVCalla-Ashley-3-400x516.jpg", alt: "XYS luxury hair extension result, full-length style" },
 ];
 
 export default function HairExtensionPricesPage() {
   return (
     <>
-      <SplitBanner image="/images/Ashley-4-Cropped.jpg" alt="XYS luxury hair extensions" bgColor="#d3006d" imagePosition="top">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Salon Services", path: "/salon-services" },
+          { name: "Hair Extension Prices", path: "/salon-services/hair-extension-prices" },
+        ]}
+      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <SplitBanner image="/images/Ashley-4-Cropped.jpg" alt="XYS luxury hair extensions" bgColor="#d3006d" imagePosition="top" priority>
         <h1 className="text-3xl font-bold sm:text-4xl">XYS Luxury Hair Extensions</h1>
         <p className="mt-5 text-white/95">
           Xtend Yourself Hair Salon in Cave Creek, AZ offers XYS luxury human hair extensions with options to

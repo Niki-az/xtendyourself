@@ -37,15 +37,5 @@ export const navItems: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const CITY = "Cave Creek";
-
-export const siteInfo = {
-  phone: "480-207-9996",
-  phoneTel: "+14802079996",
-  text: "516-816-6452",
-  textSms: "+15168166452",
-  note: "By Appointment Only",
-  facebook: "https://www.facebook.com/xtendyourselfsalon/",
-  instagram: "https://www.instagram.com/xtendyourself/",
-  city: `${CITY}, AZ`,
-};
+// Re-exported from the single sitewide config — change values in site.ts.
+export { CITY, siteInfo } from "./site";

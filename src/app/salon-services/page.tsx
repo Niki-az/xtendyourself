@@ -1,9 +1,15 @@
-import type { Metadata } from "next";
 import SplitBanner from "@/components/SplitBanner";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { buildMetadata } from "@/lib/seo";
+import { CITY } from "@/lib/nav";
 
-export const metadata: Metadata = {
-  title: "Salon Services by xTend Yourself Hair Salon Phoenix AZ | Beauty Salon",
-};
+export const metadata = buildMetadata({
+  title: `Salon Services in ${CITY}, AZ | xTend Yourself`,
+  description:
+    "Hair extensions, hair color, cancer patient services, hair restore, and scalp care — all at xTend Yourself Hair Salon, a private, by-appointment studio.",
+  path: "/salon-services",
+  image: "/images/AVCalla-Ashley-5-1-400x516.jpg",
+});
 
 function List({ items }: { items: string[] }) {
   return (
@@ -18,12 +24,13 @@ function List({ items }: { items: string[] }) {
 export default function SalonServicesPage() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Salon Services", path: "/salon-services" }]} />
       <section className="mx-auto max-w-3xl px-6 py-16 text-center text-ink/80">
         <h1 className="text-3xl font-bold sm:text-4xl">At Your Service</h1>
         <p className="mt-2 text-lg text-ink/60">The Phoenix valley&rsquo;s best hair salon</p>
       </section>
 
-      <SplitBanner image="/images/AVCalla-Ashley-5-1-400x516.jpg" alt="Hair extensions" bgColor="#d3006d">
+      <SplitBanner image="/images/AVCalla-Ashley-5-1-400x516.jpg" alt="Hair extensions" bgColor="#d3006d" priority>
         <h2 className="text-2xl font-bold sm:text-3xl">Hair Extensions</h2>
         <p className="mt-2 text-white/95">An array of hair extension options to suit every need.</p>
         <List

@@ -1,13 +1,17 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import Button from "@/components/Button";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { getBlogPosts } from "@/lib/blog";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Beauty Blog - xTend Yourself",
-};
+export const metadata = buildMetadata({
+  title: "Beauty Blog | Hair Care & Extension Tips | xTend Yourself",
+  description:
+    "Hair color, extension care, and curly hair tips from xTend Yourself Hair Salon — read the latest posts from Niki Z.",
+  path: "/about/beauty-blog",
+});
 
 export default async function BeautyBlogPage() {
   const blogPosts = await getBlogPosts();
@@ -15,10 +19,15 @@ export default async function BeautyBlogPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Beauty Blog", path: "/about/beauty-blog" }]} />
       <PageHeader title="Beauty Blog" />
 
       <section className="mx-auto max-w-5xl px-6 py-16">
-        <Link href={`/${featured.slug}`} className="group relative block h-[320px] overflow-hidden rounded-md shadow-lg">
+        <Link
+          href={`/${featured.slug}`}
+          aria-label={`Read: ${featured.title}`}
+          className="group relative block h-[320px] overflow-hidden rounded-md shadow-lg"
+        >
           <Image
             src={featured.image}
             alt={featured.title}
@@ -29,7 +38,7 @@ export default async function BeautyBlogPage() {
             <h2 className="max-w-2xl text-2xl font-bold sm:text-3xl">{featured.title}</h2>
             <p className="mt-3 max-w-xl text-white/90">{featured.excerpt}</p>
             <span className="mt-5">
-              <Button href={`/${featured.slug}`} variant="outline">
+              <Button href={`/${featured.slug}`} variant="outline" aria-label={`Read: ${featured.title}`}>
                 Read More
               </Button>
             </span>
@@ -61,6 +70,7 @@ export default async function BeautyBlogPage() {
                 <p className="mt-2 text-sm text-ink/70">{post.excerpt}</p>
                 <Link
                   href={`/${post.slug}`}
+                  aria-label={`Read: ${post.title}`}
                   className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-orange transition hover:gap-2 hover:text-coral"
                 >
                   Read More

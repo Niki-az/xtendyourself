@@ -1,17 +1,30 @@
-import type { Metadata } from "next";
 import SplitBanner from "@/components/SplitBanner";
 import PhotoGallery from "@/components/PhotoGallery";
 import Testimonials from "@/components/Testimonials";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { buildMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "Hair Restore Enhancement System | Lightweight, Durable & Gentle",
-};
+export const metadata = buildMetadata({
+  title: "Hair Restore Enhancement System | xTend Yourself",
+  description:
+    "A lightweight, gentle mesh hair restoration system for thin, brittle, or chemo-related hair loss. Custom-built and fitted at xTend Yourself.",
+  path: "/salon-services/hair-restore-system",
+  image: "/images/AVCalla-Amber-4.jpg",
+});
+
+const schema = serviceSchema({
+  name: "Hair Restore Enhancement System",
+  description:
+    "A bespoke mesh and meshless hair restoration system that protects thin or fragile hair and scalp while allowing hair to grow.",
+  path: "/salon-services/hair-restore-system",
+});
 
 const galleryImages = [
-  { src: "/images/hair-restore-1-400x516.jpg", alt: "Hair restore enhancement system result" },
-  { src: "/images/hair-restore-2-400x516.jpg", alt: "Hair restore enhancement system result" },
-  { src: "/images/hair-restore-3-400x516.jpg", alt: "Hair restore enhancement system result" },
-  { src: "/images/hair-restore-4-400x516.jpg", alt: "Hair restore enhancement system result" },
+  { src: "/images/hair-restore-1-400x516.jpg", alt: "Hair restore enhancement system, front view result" },
+  { src: "/images/hair-restore-2-400x516.jpg", alt: "Hair restore enhancement system, full coverage result" },
+  { src: "/images/hair-restore-3-400x516.jpg", alt: "Hair restore enhancement system, styled result" },
+  { src: "/images/hair-restore-4-400x516.jpg", alt: "Hair restore enhancement system, close-up blend" },
 ];
 
 const includes = [
@@ -27,12 +40,21 @@ const includes = [
 export default function HairRestoreSystemPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Salon Services", path: "/salon-services" },
+          { name: "Hair Restore Enhancement System", path: "/salon-services/hair-restore-system" },
+        ]}
+      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <SplitBanner
         image="/images/AVCalla-Amber-4.jpg"
         alt="Hair restore enhancement system"
         bgColor="#00bf92"
         imagePosition="top"
         minHeight={760}
+        priority
       >
         <h1 className="text-3xl font-bold sm:text-4xl">Hair Restore Enhancement System</h1>
         <p className="mt-2 text-lg font-semibold text-white/90">

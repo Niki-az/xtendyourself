@@ -1,26 +1,48 @@
-import type { Metadata } from "next";
 import SplitBanner from "@/components/SplitBanner";
 import PhotoGallery from "@/components/PhotoGallery";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { buildMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "Cancer Patient Hair Services | Transitioning to a Wig | Chemo Hair Loss",
-};
+export const metadata = buildMetadata({
+  title: "Free Hair Services for Cancer Patients | xTend Yourself",
+  description:
+    "Complimentary scalp care, wig trimming, and a free post-chemo cut & color for cancer patients at xTend Yourself Hair Salon. A private, caring space.",
+  path: "/salon-services/cancer-patient-hair-services",
+  image: "/images/Depositphotos_379731966_XL.jpg",
+});
+
+const schema = serviceSchema({
+  name: "Complimentary Hair Services for Cancer Patients",
+  description:
+    "Free scalp cleaning, wig trimming and alterations, and a complimentary first post-chemo cut and color for cancer patients.",
+  path: "/salon-services/cancer-patient-hair-services",
+});
 
 const galleryImages = [
-  { src: "/images/Depositphotos_178891516_l-2015-400x516.jpg", alt: "Cancer patient hair services" },
-  { src: "/images/Depositphotos_85885990_s-2019-400x516.jpg", alt: "Cancer patient hair services" },
-  { src: "/images/Depositphotos_150790680_l-2015-400x516.jpg", alt: "Cancer patient hair services" },
+  { src: "/images/Depositphotos_178891516_l-2015-400x516.jpg", alt: "Wig trimming and styling service" },
+  { src: "/images/Depositphotos_85885990_s-2019-400x516.jpg", alt: "Scalp cleaning and wig care service" },
+  { src: "/images/Depositphotos_150790680_l-2015-400x516.jpg", alt: "Cranial prosthesis fitting and care" },
 ];
 
 export default function CancerPatientHairServicesPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Salon Services", path: "/salon-services" },
+          { name: "Cancer Patient Hair Services", path: "/salon-services/cancer-patient-hair-services" },
+        ]}
+      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <SplitBanner
         image="/images/Depositphotos_379731966_XL.jpg"
         alt="Cancer patient celebrating with a headscarf"
         bgColor="#9433aa"
         imagePosition="top"
         minHeight={560}
+        priority
       >
         <h1 className="text-3xl font-bold sm:text-4xl">Complimentary Hair Services for Cancer Patients</h1>
         <p className="mt-2 text-xl font-semibold">You&rsquo;ve Got This!</p>

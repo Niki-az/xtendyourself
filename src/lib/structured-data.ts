@@ -1,0 +1,112 @@
+import { SITE, siteInfo } from "./site";
+
+// JSON-LD builders. Each returns a plain object — render with
+// <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(...) }} />.
+// No invented facts: address/geo/openingHours are omitted because the live
+// site never published them (appointment-only private studio).
+
+export function hairSalonSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    name: SITE.name,
+    url: SITE.url,
+    telephone: SITE.phone,
+    priceRange: "$$",
+    areaServed: `${SITE.city}, ${SITE.region}`,
+    image: `${SITE.url}/images/xtend-yourself-logo-glow-teal.png`,
+    sameAs: [siteInfo.facebook, siteInfo.instagram],
+  };
+}
+
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE.name,
+    url: SITE.url,
+  };
+}
+
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: `${SITE.url}${item.path}`,
+    })),
+  };
+}
+
+export function faqSchema(items: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function serviceSchema({
+  name,
+  description,
+  path,
+}: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: name,
+    name,
+    description,
+    url: `${SITE.url}${path}`,
+    provider: {
+      "@type": "HairSalon",
+      name: SITE.name,
+      telephone: SITE.phone,
+      url: SITE.url,
+    },
+    areaServed: `${SITE.city}, ${SITE.region}`,
+  };
+}
+
+export function blogPostingSchema({
+  title,
+  description,
+  path,
+  datePublished,
+  author,
+  image,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  datePublished: string;
+  author: string;
+  image: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    url: `${SITE.url}${path}`,
+    datePublished,
+    author: { "@type": "Person", name: author },
+    publisher: { "@type": "Organization", name: SITE.name },
+    image: `${SITE.url}${image}`,
+    mainEntityOfPage: `${SITE.url}${path}`,
+  };
+}

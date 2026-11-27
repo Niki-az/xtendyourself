@@ -1,9 +1,23 @@
-import type { Metadata } from "next";
 import SplitBanner from "@/components/SplitBanner";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { buildMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/structured-data";
+import { CITY } from "@/lib/nav";
 
-export const metadata: Metadata = {
-  title: "Hair Extensions for Cancer Survivors | Chemo Girls Extensions | Cave Creek AZ",
-};
+export const metadata = buildMetadata({
+  title: `Hair Extensions for Cancer Survivors | ${CITY}, AZ | xTend Yourself`,
+  description:
+    "A custom hair extension package for cancer survivors and anyone with hair loss — top-quality hair, full install, and ongoing maintenance.",
+  path: "/salon-services/xtend-after-chemo",
+  image: "/images/xtendyourself-collage.jpg",
+});
+
+const schema = serviceSchema({
+  name: "Xtend it After Chemo",
+  description:
+    "A complete hair extension package for cancer survivors and anyone experiencing hair loss, using top-quality, reinstallable hair.",
+  path: "/salon-services/xtend-after-chemo",
+});
 
 const totalIncludes = [
   "Up to 220 grams of the highest quality hair available in 18″-20″ length",
@@ -28,12 +42,21 @@ const upliftIncludes = [
 export default function XtendAfterChemoPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Salon Services", path: "/salon-services" },
+          { name: "Xtend it After Chemo", path: "/salon-services/xtend-after-chemo" },
+        ]}
+      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <SplitBanner
         image="/images/xtendyourself-collage.jpg"
         alt="Hair extensions for cancer survivors"
         bgColor="#264ac1"
         imagePosition="center"
         minHeight={560}
+        priority
       >
         <h1 className="text-3xl font-bold sm:text-4xl">Hair Extensions for Cancer Survivors</h1>
 
