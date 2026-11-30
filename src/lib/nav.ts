@@ -38,4 +38,4 @@ export const navItems: NavItem[] = [
 ];
 
 // Re-exported from the single sitewide config — change values in site.ts.
-export { CITY, siteInfo } from "./site";
+export { CITY, siteInfo, fullAddress } from "./site";

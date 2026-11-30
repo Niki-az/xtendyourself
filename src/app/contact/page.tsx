@@ -4,7 +4,8 @@ import ContactForm from "@/components/ContactForm";
 import Testimonials from "@/components/Testimonials";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { buildMetadata } from "@/lib/seo";
-import { CITY } from "@/lib/nav";
+import { CITY, fullAddress } from "@/lib/nav";
+import { SITE } from "@/lib/site";
 
 export const metadata = buildMetadata({
   title: `Contact & Book an Appointment | ${CITY}, AZ | xTend Yourself`,
@@ -33,9 +34,17 @@ export default function ContactPage() {
           </div>
           <div className="bg-white p-8">
             <h2 className="text-xl font-bold text-ink/80">Contact Xtend Yourself</h2>
-            <p className="mt-1 mb-5 text-sm font-semibold tracking-wide text-teal-dark uppercase">
+            <p className="mt-1 text-sm font-semibold tracking-wide text-teal-dark uppercase">
               By Appointment Only
             </p>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="-m-1 mb-5 inline-block p-1 text-sm text-ink/80 hover:text-teal-dark"
+            >
+              {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
+            </a>
             <ContactForm />
           </div>
         </div>

@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { siteInfo } from "@/lib/nav";
+import { siteInfo, fullAddress } from "@/lib/nav";
+import { SITE } from "@/lib/site";
 import PatternDivider from "@/components/PatternDivider";
 import { TelLink, SmsLink } from "@/components/ContactLinks";
 
@@ -55,6 +56,16 @@ export default function Footer() {
             height={105}
             className="h-10 w-auto"
           />
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="-m-2 inline-block p-2 text-white/75 hover:text-orange"
+          >
+            {SITE.address.street}
+            <br />
+            {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
+          </a>
           <p className="text-white/75">&copy; XtendYourself, {currentYear}.</p>
         </div>
 

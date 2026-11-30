@@ -6,10 +6,9 @@
 export const SITE = {
   name: "xTend Yourself Hair Salon",
   shortName: "xTend Yourself",
-  // The old site's own content is inconsistent: page <title>s say "Phoenix AZ" /
-  // "Cave Creek AZ" / "Scottsdale" depending on the page, but every on-page H1
-  // and the footer/about copy says "Cave Creek, AZ". We default to the H1 value.
-  // TODO(client): confirm the salon's actual current city before launch.
+  // Confirmed by the client: Cave Creek, AZ is correct (matches the street
+  // address below). The old site's <title> tags inconsistently said "Phoenix
+  // AZ" / "Scottsdale" on some pages, but every H1 and this address agree.
   city: "Cave Creek",
   region: "AZ",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://xtendyourself.netlify.app").replace(/\/$/, ""),
@@ -22,12 +21,22 @@ export const SITE = {
   instagram: "https://www.instagram.com/xtendyourself/",
   defaultDescription:
     "xTend Yourself Hair Salon in Cave Creek, AZ — hair extensions, hair color, and complimentary services for cancer patients. By appointment only. Call or text to book.",
-  // No street address, posted hours, or geo-coordinates were ever found on the
-  // live site (it's an appointment-only private studio). Do not invent these —
-  // JSON-LD below omits address/geo/openingHours until the client supplies them.
+  // Supplied directly by the client.
+  address: {
+    street: "40411 N 69th Pl",
+    city: "Cave Creek",
+    region: "AZ",
+    postalCode: "85331",
+    country: "US",
+  },
+  // No posted hours or geo-coordinates were ever found on the live site (it's
+  // an appointment-only private studio). Do not invent these — JSON-LD below
+  // omits geo/openingHours until the client supplies them.
 } as const;
 
 export const CITY = SITE.city;
+
+export const fullAddress = `${SITE.address.street}, ${SITE.address.city}, ${SITE.address.region} ${SITE.address.postalCode}, United States`;
 
 export const siteInfo = {
   phone: SITE.phone,
@@ -38,4 +47,5 @@ export const siteInfo = {
   facebook: SITE.facebook,
   instagram: SITE.instagram,
   city: `${SITE.city}, ${SITE.region}`,
+  address: fullAddress,
 };

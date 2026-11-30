@@ -2,8 +2,9 @@ import { SITE, siteInfo } from "./site";
 
 // JSON-LD builders. Each returns a plain object — render with
 // <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(...) }} />.
-// No invented facts: address/geo/openingHours are omitted because the live
-// site never published them (appointment-only private studio).
+// Address supplied directly by the client. No posted hours or geo-coordinates
+// were ever found on the live site — JSON-LD omits openingHours/geo until the
+// client supplies them, rather than inventing them.
 
 export function hairSalonSchema() {
   return {
@@ -15,6 +16,14 @@ export function hairSalonSchema() {
     priceRange: "$$",
     areaServed: `${SITE.city}, ${SITE.region}`,
     image: `${SITE.url}/images/xtend-yourself-logo-glow-teal.png`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: SITE.address.street,
+      addressLocality: SITE.address.city,
+      addressRegion: SITE.address.region,
+      postalCode: SITE.address.postalCode,
+      addressCountry: SITE.address.country,
+    },
     sameAs: [siteInfo.facebook, siteInfo.instagram],
   };
 }
