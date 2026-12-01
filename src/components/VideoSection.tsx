@@ -5,7 +5,7 @@ import Image from "next/image";
 import PatternDivider from "@/components/PatternDivider";
 
 const VIDEO_ID = "mpka57Jtwag";
-const VIDEO_TITLE = "Xtend Yourself Hair Salon | Gilbert, AZ";
+const VIDEO_TITLE = "Xtend Yourself Hair Salon | Cave Creek, AZ";
 
 export default function VideoSection() {
   const [loaded, setLoaded] = useState(false);

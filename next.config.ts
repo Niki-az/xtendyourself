@@ -54,6 +54,14 @@ const nextConfig: NextConfig = {
       // send them home instead of leaving a 404 for crawlers to index.
       { source: "/wp-admin/:path*", destination: "/", permanent: true },
       { source: "/wp-login.php", destination: "/", permanent: true },
+      // The blog post slug used to say "gilbert-az" (the business is in Cave
+      // Creek). Redirect the old URL so any existing links/search results
+      // still resolve instead of 404ing.
+      {
+        source: "/the-environmentally-responsible-hair-salon-in-gilbert-az",
+        destination: "/the-environmentally-responsible-hair-salon-in-cave-creek-az",
+        permanent: true,
+      },
     ];
   },
 };

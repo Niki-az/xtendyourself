@@ -13,7 +13,7 @@ export type BlogPost = {
 // Static fallback data — used whenever API_BASE_URL is unset or the API call fails.
 export const blogPosts: BlogPost[] = [
   {
-    slug: "the-environmentally-responsible-hair-salon-in-gilbert-az",
+    slug: "the-environmentally-responsible-hair-salon-in-cave-creek-az",
     title: "Environmentally Responsible Hair Salon in Cave Creek, AZ",
     date: "Jul 22, 2020",
     author: "Timarie",
