@@ -58,7 +58,6 @@ const sections = [
         "Amber-7",
         "Amber-6",
         "Amber-5",
-        "Amber-4",
       ],
       "Xtend Yourself client hair style"
     ),

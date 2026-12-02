@@ -16,7 +16,7 @@ export const metadata = buildMetadata({
 
 const slides: Slide[] = [
   {
-    heading: "Affordable Hair Extensions",
+    heading: "Hair Extensions",
     sub: "We specialize in a wide range of methods to fit any budget",
     buttonLabel: "Hair Extensions",
     buttonHref: "/salon-services/hair-extension-prices",
