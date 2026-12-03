@@ -29,7 +29,7 @@ export default function VideoSection() {
               aria-label={`Play video: ${VIDEO_TITLE}`}
             >
               <Image
-                src={`https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`}
+                src="/images/xtend-video-thumbnail.jpg"
                 alt={`Video thumbnail: ${VIDEO_TITLE}`}
                 fill
                 loading="lazy"

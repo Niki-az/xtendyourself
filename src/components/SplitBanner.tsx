@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, type ReactNode } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
 
 export default function SplitBanner({
   image,
@@ -38,8 +38,8 @@ export default function SplitBanner({
 
       <div className="grid md:grid-cols-2">
         <div
-          className={`relative h-72 md:h-auto ${reverse ? "md:order-2" : ""}`}
-          style={{ minHeight }}
+          className={`relative h-72 md:h-auto md:min-h-[var(--split-min-h)] ${reverse ? "md:order-2" : ""}`}
+          style={{ "--split-min-h": `${minHeight}px` } as CSSProperties}
         >
           <Image
             src={image}

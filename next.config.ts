@@ -10,9 +10,6 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   devIndicators: false,
-  images: {
-    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com" }],
-  },
   turbopack: {
     rules: {
       "*.css": {

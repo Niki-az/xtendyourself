@@ -69,7 +69,7 @@ export default function Footer() {
           <p className="text-white/75">&copy; XtendYourself, {currentYear}.</p>
         </div>
 
-        <div className="flex flex-col items-end gap-2 text-right text-white/85 md:items-end">
+        <div className="flex flex-col items-center gap-2 text-center text-white/85 md:items-end md:text-right">
           <p className="font-bold tracking-wide text-orange uppercase">LGBTQ Friendly</p>
           <p>
             <TelLink className="hover:text-orange">{siteInfo.phone}</TelLink>
