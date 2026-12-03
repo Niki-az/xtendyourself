@@ -215,7 +215,7 @@ export default function Header() {
       </nav>
 
       {/* Floating social + contact icons, mobile only */}
-      <div className="fixed top-1/2 right-3 z-40 flex -translate-y-1/2 flex-col gap-3 md:hidden">
+      <div className="fixed right-3 bottom-4 z-40 flex flex-col gap-3 md:hidden">
         <a
           href={siteInfo.facebook}
           target="_blank"
