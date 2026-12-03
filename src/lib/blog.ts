@@ -46,18 +46,6 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
-    slug: "xtending-ourselves-for-a-good-cause",
-    title: "Xtending Ourselves for a Good Cause",
-    date: "Jul 20, 2020",
-    author: "Timarie",
-    excerpt: "Niki volunteers at the Ironwood Cancer Research Center Boutique.",
-    image: "/images/hair-restore-1-400x516.jpg",
-    paragraphs: [
-      "This week was busy for us here at Xtend Yourself Hair Salon. Niki was re-certified as a LOOK GOOD…FEEL BETTER educator here in Arizona and started her first week as a volunteer in the Ironwood Cancer Research Center Boutique in the Cave Creek office. There they donate wigs to their patients undergoing chemotherapy and provide support for them via wig maintenance, makeup application, free hats, scarves and other head coverings as well as ongoing education via the LOOK GOOD…FEEL BETTER program, among others. Niki did one wig styling on a woman who received her very first wig through Ironwood just a few days before and will possibly be coming into Xtend Yourself to get her second wig colored. We also gave away a few scarves and some Deva samples of No Poo and One Condition. Both of these products are excellent for caring for wigs, both natural and synthetic.",
-      "Take care from Xtend Yourself Hair Salon in Cave Creek AZ.",
-    ],
-  },
-  {
     slug: "custom-wigs",
     title: "Custom Wigs and Seamless Hair Extensions",
     date: "Jul 20, 2020",
@@ -66,7 +54,7 @@ export const blogPosts: BlogPost[] = [
     image: "/images/Depositphotos_14202477_l-2015-400x250.jpg",
     paragraphs: [
       "I just got back from a two day custom wig making course at Marcella Ellis Studios. What an amazing learning experience that was.",
-      "I got the idea to learn to make custom wigs from volunteering at Ironwood Cancer Research Center's boutique. We supply the patients there with donated and new wigs for the chemotherapy patients as well as cutting them and teaching them how to wear the wigs. I saw that most of the wigs donated were very, very short, and thought I might be able to make some rather inexpensively and give them to the clients. I am going to look for donated hair and wig bases and make custom wigs for these amazing women! (If you know of anyone who might be willing to donate the hair, let me know…either human or synthetic.)",
+      "I got the idea to learn to make custom wigs from volunteering at a local cancer center's boutique. We supply the patients there with donated and new wigs for the chemotherapy patients as well as cutting them and teaching them how to wear the wigs. I saw that most of the wigs donated were very, very short, and thought I might be able to make some rather inexpensively and give them to the clients. I am going to look for donated hair and wig bases and make custom wigs for these amazing women! (If you know of anyone who might be willing to donate the hair, let me know…either human or synthetic.)",
       "I am also going to be offering customized wig making services for clients at a markedly lower price than what you might find in the stores for custom sized wigs. I also now offer hand made, custom, seamless extension. Bring your own hair or choose from Xtend Yourself offerings. You CAN have it your way!",
       "Soon I will be learning how to ventilate as well and thus truly extend my skills, knowledge and helping hand. Thank you for taking the time to check out our blog and we hope to hear from you soon!",
     ],

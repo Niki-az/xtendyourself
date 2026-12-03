@@ -67,6 +67,10 @@ export default function SalonServicesPage() {
       <section className="mx-auto max-w-3xl px-6 py-16 text-center text-ink/80">
         <h2 className="text-2xl font-bold sm:text-3xl">Welcome to a Safe Space</h2>
         <p className="mt-2 text-lg text-ink/75">Enjoy complete privacy during your visit</p>
+        <p className="mt-4">
+          Xtend Yourself is a private, by-appointment-only studio — with just one client on the property at a
+          time, you&rsquo;ll have Niki&rsquo;s undivided attention in a calm, relaxed space the whole visit through.
+        </p>
       </section>
 
       <SplitBanner image="/images/xtendyourself-collage.jpg" alt="Xtend it after chemo" bgColor="#264ac1" imagePosition="center">

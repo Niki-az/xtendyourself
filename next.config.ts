@@ -62,6 +62,14 @@ const nextConfig: NextConfig = {
         destination: "/the-environmentally-responsible-hair-salon-in-cave-creek-az",
         permanent: true,
       },
+      // This 2020 post (and its Ironwood Cancer Research Center reference) was
+      // removed per client request. Send any old links/search results to the
+      // blog listing instead of 404ing.
+      {
+        source: "/xtending-ourselves-for-a-good-cause",
+        destination: "/about/beauty-blog",
+        permanent: true,
+      },
     ];
   },
 };

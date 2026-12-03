@@ -37,6 +37,9 @@ export default function ContactPage() {
             <p className="mt-1 text-sm font-semibold tracking-wide text-teal-dark uppercase">
               By Appointment Only
             </p>
+            <p className="mt-2 text-sm text-ink/80">
+              A private studio with just one client on the property at a time.
+            </p>
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
               target="_blank"
