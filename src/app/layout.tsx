@@ -44,10 +44,8 @@ export const metadata: Metadata = {
     images: ["/images/AVCalla-Lisa-4.jpg"],
   },
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
-    other: process.env.BING_SITE_VERIFICATION
-      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
-      : undefined,
+    google: "HfTeadmoV7kywJ2M2NpjO4UFdciwkgvI_rmOy1VdjMQ",
+    other: { "msvalidate.01": "A57FDC4EF5A53D1AEC7D59E385903E64" },
   },
 };
 

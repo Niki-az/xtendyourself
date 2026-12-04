@@ -1,10 +1,11 @@
 import Script from "next/script";
 
-// Renders nothing unless the matching env var is set — no IDs are ever
-// hardcoded. Loaded with strategy="afterInteractive" so it never blocks render.
+const GTM_ID = "GTM-NXGB4L4K";
+
+// Loaded with strategy="afterInteractive" so it never blocks render.
 export default function Analytics() {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+  const gtmId = GTM_ID;
 
   return (
     <>
